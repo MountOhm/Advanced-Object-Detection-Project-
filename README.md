@@ -20,8 +20,14 @@ insert results training and validation curves image here
 
 ### Sample Validation & Confusion Matrix Observations
 insert validation predictions image here
+<img width="1920" height="1100" alt="val_batch1_labels" src="https://github.com/user-attachments/assets/40b0248d-b6a2-4510-919c-7ae8d6ac1d28" />
+
 
 insert confusion matrix image here
+<img width="3000" height="2250" alt="confusion_matrix" src="https://github.com/user-attachments/assets/05982125-59e0-41eb-8897-8caca062e896" />
+
+<img width="3000" height="2250" alt="confusion_matrix_normalized" src="https://github.com/user-attachments/assets/b51f25d2-6fe2-47c2-a817-0c82af3c154a" />
+
 
 ---
 
