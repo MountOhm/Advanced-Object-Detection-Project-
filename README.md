@@ -9,6 +9,8 @@
 * **Baseline Model:** `yolo26n.pt` trained for 30 epochs at `imgsz=640` and `batch=16` on Google Colab with GPU.
 
 insert dataset sample image here
+<img width="1600" height="1600" alt="labels" src="https://github.com/user-attachments/assets/05f03e5a-91d3-4ac5-b8b9-1f35edb31b2e" />
+
 
 ### Training & Validation Results
 Across 30 epochs (~4,358 seconds total), the baseline model progressed steadily without diverging:
@@ -16,7 +18,7 @@ Across 30 epochs (~4,358 seconds total), the baseline model progressed steadily 
 * **Final Validation Losses (Epoch 30):** `box_loss = 2.06043`, `cls_loss = 1.53440`, `l1_loss = 0.00357`
 * **Validation Metrics (Epoch 30):** `Precision = 0.40674`, `Recall = 0.30647` (peak `0.30772` at epoch 27), `mAP50 = 0.28867`, `mAP50-95 = 0.15964`
 
-insert results training and validation curves image here
+<img width="2400" height="1200" alt="results" src="https://github.com/user-attachments/assets/fba90435-cc42-405e-b0bd-fbfce028c186" />
 
 ### Sample Validation & Confusion Matrix Observations
 
@@ -38,6 +40,8 @@ insert results training and validation curves image here
 * **Dataset Size & Model Capacity:** VisDrone contains crowded, small-scale objects where fine visual details matter heavily. A compact `n` model at `imgsz=640` has limited capacity and downsamples small targets, making it harder to recall dense/small objects even when precision on detected objects is moderate.
 
 insert loss comparison or annotated analysis image here
+
+
 
 ---
 
