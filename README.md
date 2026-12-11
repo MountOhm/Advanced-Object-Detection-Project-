@@ -1,1 +1,86 @@
 # Advanced-Object-Detection-Project-
+
+# Design, Optimization, and Comparative Evaluation of Modern YOLO Models for Real-World Object Detection (VisDrone)
+
+## Part I - Baseline Model and Observations
+
+### Dataset & Setup
+* **Dataset:** VisDrone-DET (Task 1: Object Detection in Images) — dense aerial/drone scenes featuring small objects and crowded targets across 10 classes (`pedestrian`, `people`, `bicycle`, `car`, `van`, `truck`, `tricycle`, `awning-tricycle`, `bus`, `motor`).
+* **Baseline Model:** `yolo26n.pt` trained for 30 epochs at `imgsz=640` and `batch=16` on Google Colab with GPU.
+
+insert dataset sample image here
+
+### Training & Validation Results
+Across 30 epochs (~4,358 seconds total), the baseline model progressed steadily without diverging:
+* **Final Training Losses (Epoch 30):** `box_loss = 2.03506`, `cls_loss = 1.43702`, `l1_loss = 0.00276`
+* **Final Validation Losses (Epoch 30):** `box_loss = 2.06043`, `cls_loss = 1.53440`, `l1_loss = 0.00357`
+* **Validation Metrics (Epoch 30):** `Precision = 0.40674`, `Recall = 0.30647` (peak `0.30772` at epoch 27), `mAP50 = 0.28867`, `mAP50-95 = 0.15964`
+
+insert results training and validation curves image here
+
+### Sample Validation & Confusion Matrix Observations
+insert validation predictions image here
+
+insert confusion matrix image here
+
+---
+
+## Part II - Loss Curve and Fitting Analysis
+
+* **Convergence Behavior:** Both training and validation losses (`box_loss`, `cls_loss`, and `l1_loss`) fall sharply over roughly the first 10–15 epochs and flatten out smoothly toward epoch 30 as the learning rate decays, while `mAP50` and `mAP50-95` plateau near `0.289` and `0.160`.
+* **Overfitting vs. Underfitting Diagnosis:** There is no severe overfitting—validation losses continue trending downward alongside training losses rather than rising, and validation `cls_loss` (`1.53440`) remains close to training `cls_loss` (`1.43702`). However, `val/l1_loss` (`0.00357`) sits higher than `train/l1_loss` (`0.00276`), and recall stays around `~0.31` compared to `~0.41` precision, pointing to **moderate underfitting / resolution and capacity limitations** rather than memorization.
+* **Dataset Size & Model Capacity:** VisDrone contains crowded, small-scale objects where fine visual details matter heavily. A compact `n` model at `imgsz=640` has limited capacity and downsamples small targets, making it harder to recall dense/small objects even when precision on detected objects is moderate.
+
+insert loss comparison or annotated analysis image here
+
+---
+
+## Part III - Structured Experimental Design
+
+### Experimental Setup & Controlled Variable
+* **Controlled Variable:** *(e.g., Image resolution `imgsz`, model size `n/s/m`, data augmentation, learning rate schedule, batch size, or epochs)*
+* **Experimental Settings:** *(Document exact hyperparameters kept fixed vs. varied)*
+
+### Quantitative Results & Analysis
+| Experiment Run | Controlled Change | Precision | Recall | mAP50 | mAP50-95 | Notes |
+| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| **Baseline** | `yolo26n`, `imgsz=640`, `batch=16`, `epochs=30` | 0.40674 | 0.30647 | 0.28867 | 0.15964 | Initial baseline |
+| **Experiment 1** | *(TBD)* | - | - | - | - | *(TBD)* |
+
+insert experiment results plot or comparison image here
+
+---
+
+## Part IV - Iterative Model Improvement
+
+### Improvement Cycle #1
+* **Baseline:** *(Reference Part I baseline metrics)*
+* **Experimental Settings:** *(TBD)*
+* **Controlled Modification:** *(TBD)*
+* **Evaluation:** *(TBD)*
+* **Analysis:** *(TBD)*
+* **Conclusion:** *(TBD)*
+
+| Configuration | Precision | Recall | mAP50 | mAP50-95 | Key Takeaway |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Baseline** | 0.40674 | 0.30647 | 0.28867 | 0.15964 | Starting point |
+| **Improved Model** | *(TBD)* | - | - | - | *(TBD)* |
+
+insert improvement cycle image here
+
+---
+
+## Part V - Multi-Version YOLO Comparison & Challenge Evaluation (Optional)
+
+### Multi-Version Comparison
+| Model Version | Model Size | Precision | Recall | mAP50 | mAP50-95 | Inference / Training Notes |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **YOLOv26n (Baseline)** | Nano | 0.40674 | 0.30647 | 0.28867 | 0.15964 | Baseline run |
+| **Comparison Model** | *(TBD)* | - | - | - | - | *(TBD)* |
+
+insert comparison chart image here
+
+### Challenge Test Set Notes (Optional)
+* *(Add notes/results if evaluating on `testset-challenge`)*
+
+insert challenge evaluation image here
