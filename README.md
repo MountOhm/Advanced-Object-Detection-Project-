@@ -51,16 +51,18 @@ Having a fairly large dataset with lots of crowded objects helps keep the nano m
 Since the initial 30-epoch baseline run at `imgsz=640` took over an hour (~72.6 minutes) to finish, running higher-resolution experiments across a full 30 epochs would push training time closer to two hours due to the 1.56x increase in input pixel area. To test whether higher resolution helps the model pick up tiny, dense VisDrone targets without blowing up training time, Experiment 1 increases `imgsz` to `800` while trimming the training budget down to `15` epochs so we can observe the performance trajectory efficiently:
 
 * **Increased Input Resolution (`imgsz: 640 → 800`):** Provides ~56% more pixel area per image so small objects like distant pedestrians, bicycles, and cars retain more spatial detail before downsampling.
-* **Adjusted Training Budget (`epochs: 30 → 15`):** Cuts total runtime roughly in half after the baseline took over 72 minutes, keeping experimentation practical on a single Colab GPU session while still capturing the sharpest early-to-mid convergence gains.
-* **Fixed Controls (`yolo26n.pt`, `batch=16`):** Keeps the model architecture and batch size identical to the baseline so we can isolate the impact of higher resolution under a tighter epoch budget.
+* **Adjusted Training Budget (`epochs: 30 → 15`):** Cuts total runtime from ~72.6 minutes down to ~45.2 minutes (~2,714.5s), keeping experimentation practical in a single Colab session while capturing rapid early-to-mid convergence.
+* **Fixed Controls (`yolo26n.pt`, `batch=16`):** Keeps the model architecture and batch size identical to the baseline so we can isolate the impact of higher resolution under a shorter epoch schedule.
 
 ### Quantitative Results & Analysis
 | Experiment Run | Controlled Change | Precision | Recall | mAP50 | mAP50-95 | Notes |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
 | **Baseline** | `yolo26n`, `imgsz=640`, `batch=16`, `epochs=30` | 0.40674 | 0.30647 | 0.28867 | 0.15964 | Initial baseline (~72.6 min) |
-| **Experiment 1** | `yolo26n`, `imgsz=800`, `batch=16`, `epochs=15` | *(TBD)* | *(TBD)* | *(TBD)* | *(TBD)* | Higher resolution, halved epochs for runtime efficiency |
+| **Experiment 1** | `yolo26n`, `imgsz=800`, `batch=16`, `epochs=15` | 0.43215 | 0.33795 | 0.32188 | 0.18113 | Higher resolution, halved epochs (~45.2 min) |
 
 insert experiment results plot or comparison image here
+
+Increasing input resolution to `800` noticeably improved bounding box localization (`val/box_loss` fell to `1.95324`) and boosted both recall (`0.33795`) and `mAP50-95` (`0.18113`) even with half as many epochs—confirming that small-object detail at `imgsz=640` was holding back the baseline. Because epochs were also reduced from `30` to `15` to save time, this run pairs a resolution change with a shorter training schedule rather than isolating `imgsz` under an identical epoch count.
 
 ---
 
