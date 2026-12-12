@@ -68,22 +68,27 @@ Increasing input resolution to `800` noticeably improved bounding box localizati
 
 ## Part IV - Iterative Model Improvement
 
-### Improvement Cycle #1
-* **Baseline:** *(Reference Part I baseline metrics)*
-* **Experimental Settings:** *(TBD)*
-* **Controlled Modification:** *(TBD)*
-* **Evaluation:** *(TBD)*
-* **Analysis:** *(TBD)*
-* **Conclusion:** *(TBD)*
+## Part IV - Iterative Model Improvement
 
-| Configuration | Precision | Recall | mAP50 | mAP50-95 | Key Takeaway |
-| :--- | :---: | :---: | :---: | :---: | :--- |
-| **Baseline** | 0.40674 | 0.30647 | 0.28867 | 0.15964 | Starting point |
-| **Improved Model** | *(TBD)* | - | - | - | *(TBD)* |
+### Improvement Idea & Reasoning
+After seeing how long the earlier runs took and that bumping resolution to `800` helped, a simple thought was to try a slightly bigger model (`yolo26s.pt` instead of `yolo26n.pt`) while cutting the epoch count down to `12` so it wouldn't sit training forever. The basic idea was that a model with a bit more capacity might learn crowded VisDrone objects faster, and trimming epochs from `15` to `12` would keep runtime reasonable—ideally saving time while keeping accuracy around the same level or even better.
 
-insert improvement cycle image here
+* **Model Capacity (`yolo26n.pt` → `yolo26s.pt`):** Gives the network more parameters/capacity to handle busy scenes with lots of small objects without needing a huge number of epochs.
+* **Shorter Run (`epochs=12` at `imgsz=800`):** Keeps the extra resolution from Experiment 1 while cutting down epochs to save time and Colab usage.
 
----
+### Results & Comparison
+| Run | Setup | Precision | Recall | mAP50 | mAP50-95 | Runtime |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **Baseline** | `yolo26n`, `imgsz=640`, `batch=16`, `epochs=30` | 0.40674 | 0.30647 | 0.28867 | 0.15964 | ~72.6 min (4358.3s) |
+| **Experiment 1** | `yolo26n`, `imgsz=800`, `batch=16`, `epochs=15` | 0.43215 | 0.33795 | 0.32188 | 0.18113 | ~45.2 min (2714.5s) |
+| **Part IV (Imp. 1)** | `yolo26s`, `imgsz=800`, `batch=16`, `epochs=12` | 0.52483 | 0.40679 | 0.41552 | 0.24602 | ~38.8 min (2327.4s) |
+
+insert part 4 results plot or comparison image here
+
+### Takeaways
+* **Better accuracy in less time:** Even though `epochs` was lowered to `12`, switching to `yolo26s.pt` at `imgsz=800` beat both the baseline and Experiment 1 on every metric (`Precision = 0.52483`, `Recall = 0.40679`, `mAP50 = 0.41552`, `mAP50-95 = 0.24602`) and finished in ~38.8 minutes.
+* **Lower losses:** Validation box loss (`1.74144`) and validation classification loss (`1.32260`) both dropped noticeably compared to the earlier runs, showing better localization and class predictions.
+* **Practical trade-off:** For a student project with limited GPU time, pairing a slightly larger model (`yolo26s`) and `imgsz=800` with a shorter `12`-epoch run turned out to be a great balance of training time and detection quality—though giving it even more epochs could be tested next if extra runtime isn't an issue.
 
 ## Part V - Multi-Version YOLO Comparison & Challenge Evaluation (Optional)
 
