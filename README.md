@@ -2,6 +2,16 @@
 
 # Design, Optimization, and Comparative Evaluation of Modern YOLO Models for Real-World Object Detection (VisDrone)
 
+## How to Run & Reproduce
+
+### Data Source
+The dataset comes from the **VisDrone2019 Object Detection in Images (DET)** dataset (`VisDrone2019-DET-train.zip`, `VisDrone2019-DET-val.zip`, and `VisDrone2019-DET-test-challenge.zip`), stored in a shared Google Drive folder (`cmpe401_visdrone`) and converted to YOLO format (`/content/visdrone_yolo/visdrone.yaml`) in Colab.
+
+### Basic Setup & Running
+1. **Mount Google Drive & set paths:** Open the notebook in Google Colab (with a GPU runtime enabled), mount Drive, and point your path variables to the `cmpe401_visdrone` folder (or shortcut path).
+2. **Install / import Ultralytics:** Make sure `ultralytics` is available and verify your dataset YAML path (`/content/visdrone_yolo/visdrone.yaml`).
+3. **Train or evaluate:** Run `YOLO(...).train(...)` with your desired model (`yolo26n.pt`, `yolo26s.pt`, `yolo11s.pt`), `imgsz=800`, `batch=16`, and `epochs`, or run `YOLO(best_pt).predict(...)` on the unzipped `test-challenge` images to save sample prediction visuals.
+
 ## Part I - Baseline Model and Observations
 
 ### Dataset & Setup
