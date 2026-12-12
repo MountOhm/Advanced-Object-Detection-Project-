@@ -5,7 +5,7 @@
 ## Part I - Baseline Model and Observations
 
 ### Dataset & Setup
-* **Dataset:** VisDrone-DET (Task 1: Object Detection in Images) — dense aerial/drone scenes featuring small objects and crowded targets across 10 classes (`pedestrian`, `people`, `bicycle`, `car`, `van`, `truck`, `tricycle`, `awning-tricycle`, `bus`, `motor`).
+* **Dataset:** VisDrone-DET (Task 1: Object Detection in Images). Use dense aerial/drone scenes featuring small objects and crowded targets across 10 classes (`pedestrian`, `people`, `bicycle`, `car`, `van`, `truck`, `tricycle`, `awning-tricycle`, `bus`, `motor`).
 * **Baseline Model:** `yolo26n.pt` trained for 30 epochs at `imgsz=640` and `batch=16` on Google Colab with GPU.
 
 insert dataset sample image here
@@ -110,12 +110,29 @@ insert part 5 results plot or comparison image here
 * **Class-level pattern:** Just like earlier runs, larger/clearer targets like `car` (`0.798` mAP50) and `bus` (`0.539` mAP50) were detected much better than tight/small categories like `bicycle` (`0.164` mAP50) and `awning-tricycle` (`0.144` mAP50).
 * **Overall verdict:** Both `yolo26s` and `yolo11s` at `imgsz=800` for 12 epochs work well—`yolo26s` edged out slightly higher accuracy, while `yolo11s` was a little quicker to train.
 
-insert comparison chart image here
+<img width="1600" height="640" alt="part5_comparison" src="https://github.com/user-attachments/assets/ac820b49-be52-4416-b62d-6450ba7bb840" />
 
-### Challenge Test Set Notes (Optional)
-* *(Add notes/results if evaluating on `testset-challenge`)*
 
-insert challenge evaluation image here
+### Test-Challenge Inference (`yolo26s`, Unlabeled Split)
+Since the VisDrone `test-challenge` split does not include local ground-truth labels, we cannot report `mAP` on it. Instead, we ran inference (`imgsz=800`, `conf=0.25`, `iou=0.45`) across the `test-challenge` images using our best `yolo26s` weights from Part IV and visually inspected sample outputs—especially busy scenes and tricky edge cases. Overall, predictions looked solid in simple-to-medium scenarios, while harder scenes showed expected trade-offs:
+
+* **Busy & Open Scene (`0000231_04500_d_0000010.jpg`):** Captures a wide, packed street and plaza view—shows that at farther distances the model struggles to reliably tell apart tiny/crowded objects and misses some nearby bikes.
+  <img width="1920" height="1080" alt="0000231_04500_d_0000010" src="https://github.com/user-attachments/assets/b1315fb3-1b1c-42ab-80fa-af18eee5c5d6" />
+
+* **Overhead / High-Angle Scene (`0000009_01723_d_0000006.jpg`):** Looks strong overall, picking up most of the cars, vans, and pedestrians across the frame from above.
+  <img width="1360" height="765" alt="0000009_01723_d_0000006" src="https://github.com/user-attachments/assets/c76ceee0-43b0-4e63-ba04-0deb51bf650e" />
+
+* **Low-Light Street Scene (`0000119_02380_d_0000084.jpg`):** Handles nighttime road lighting fairly well, catching the main vehicles and nearby road users with decent confidence.
+  <img width="1360" height="765" alt="0000119_02380_d_0000084" src="https://github.com/user-attachments/assets/521def36-3d13-4916-a12a-06a359a052bf" />
+
+  
+* **Low-Light Crowd Scene (`0000075_01634_d_0000005.jpg`):** Tracks pedestrians and some riders in a busy lit street at night, though it misclassifies a street bench/structure as a `tricycle`.
+  <img width="1920" height="1080" alt="0000075_01634_d_0000005" src="https://github.com/user-attachments/assets/4c6517ed-1998-42d6-a5c7-73491b35461f" />
+
+* **Busy Evening / Night Traffic (`0000104_02076_d_0000064.jpg`):** Heavy traffic environment where major cars and vans are tracked well, while some motorbikes (`motor`) in dense/distant spots get missed.
+  <img width="1360" height="765" alt="0000104_02076_d_0000064" src="https://github.com/user-attachments/assets/090eefe8-7fe5-40e9-b35c-a259a75f0d43" />
+
+
 
 ## Summary & Reflections
 
