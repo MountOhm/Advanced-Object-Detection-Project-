@@ -60,7 +60,8 @@ Since the initial 30-epoch baseline run at `imgsz=640` took over an hour (~72.6 
 | **Baseline** | `yolo26n`, `imgsz=640`, `batch=16`, `epochs=30` | 0.40674 | 0.30647 | 0.28867 | 0.15964 | Initial baseline (~72.6 min) |
 | **Experiment 1** | `yolo26n`, `imgsz=800`, `batch=16`, `epochs=15` | 0.43215 | 0.33795 | 0.32188 | 0.18113 | Higher resolution, halved epochs (~45.2 min) |
 
-insert experiment results plot or comparison image here
+<img width="2400" height="1200" alt="results" src="https://github.com/user-attachments/assets/b060b671-164e-455c-b14f-d5b55a289a0b" />
+
 
 Increasing input resolution to `800` noticeably improved bounding box localization (`val/box_loss` fell to `1.95324`) and boosted both recall (`0.33795`) and `mAP50-95` (`0.18113`) even with half as many epochs—confirming that small-object detail at `imgsz=640` was holding back the baseline. Because epochs were also reduced from `30` to `15` to save time, this run pairs a resolution change with a shorter training schedule rather than isolating `imgsz` under an identical epoch count.
 
@@ -82,7 +83,8 @@ After seeing how long the earlier runs took and that bumping resolution to `800`
 | **Experiment 1** | `yolo26n`, `imgsz=800`, `batch=16`, `epochs=15` | 0.43215 | 0.33795 | 0.32188 | 0.18113 | ~45.2 min (2714.5s) |
 | **Part IV (Imp. 1)** | `yolo26s`, `imgsz=800`, `batch=16`, `epochs=12` | 0.52483 | 0.40679 | 0.41552 | 0.24602 | ~38.8 min (2327.4s) |
 
-insert part 4 results plot or comparison image here
+<img width="2400" height="1200" alt="results (1)" src="https://github.com/user-attachments/assets/0d4a0a74-5529-4e48-b6e6-4b662c85916a" />
+
 
 ### Takeaways
 * **Better accuracy in less time:** Even though `epochs` was lowered to `12`, switching to `yolo26s.pt` at `imgsz=800` beat both the baseline and Experiment 1 on every metric (`Precision = 0.52483`, `Recall = 0.40679`, `mAP50 = 0.41552`, `mAP50-95 = 0.24602`) and finished in ~38.8 minutes.
@@ -102,15 +104,13 @@ To see how our `yolo26s` run from Part IV stacks up against a different YOLO ver
 | **Part IV** | `yolo26s`, `imgsz=800`, `batch=16`, `epochs=12` | 0.52483 | 0.40679 | 0.41552 | 0.24602 | ~38.8 min (2327.4s) |
 | **Part V** | `yolo11s`, `imgsz=800`, `batch=16`, `epochs=12` | 0.50622 | 0.40167 | 0.40515 | 0.23781 | ~34.2 min (2052.2s) |
 
-insert part 5 results plot or comparison image here
+<img width="1600" height="640" alt="part5_comparison" src="https://github.com/user-attachments/assets/ac820b49-be52-4416-b62d-6450ba7bb840" />
 
 ### Takeaways
 * **Very close performance:** `yolo11s` came within ~`0.010` of `yolo26s` on `mAP50` (`0.40515` vs. `0.41552`) and ~`0.008` on `mAP50-95` (`0.23781` vs. `0.24602`), while still crushing the original `yolo26n` baseline.
 * **Slightly faster training run:** `yolo11s` finished all 12 epochs in ~`34.2` minutes (`0.570` hours) compared to ~`38.8` minutes for `yolo26s`, with validation speed around `4.9ms` inference per image (`0.4ms` preprocess, `2.3ms` postprocess) on the Tesla T4.
 * **Class-level pattern:** Just like earlier runs, larger/clearer targets like `car` (`0.798` mAP50) and `bus` (`0.539` mAP50) were detected much better than tight/small categories like `bicycle` (`0.164` mAP50) and `awning-tricycle` (`0.144` mAP50).
 * **Overall verdict:** Both `yolo26s` and `yolo11s` at `imgsz=800` for 12 epochs work well—`yolo26s` edged out slightly higher accuracy, while `yolo11s` was a little quicker to train.
-
-<img width="1600" height="640" alt="part5_comparison" src="https://github.com/user-attachments/assets/ac820b49-be52-4416-b62d-6450ba7bb840" />
 
 
 ### Test-Challenge Inference (`yolo26s`, Unlabeled Split)
