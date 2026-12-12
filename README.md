@@ -38,7 +38,7 @@ flowchart TD
 * **Dataset:** VisDrone-DET (Task 1: Object Detection in Images). Use dense aerial/drone scenes featuring small objects and crowded targets across 10 classes (`pedestrian`, `people`, `bicycle`, `car`, `van`, `truck`, `tricycle`, `awning-tricycle`, `bus`, `motor`).
 * **Baseline Model:** `yolo26n.pt` trained for 30 epochs at `imgsz=640` and `batch=16` on Google Colab with GPU.
 
-insert dataset sample image here
+
 <img width="1600" height="1600" alt="labels" src="https://github.com/user-attachments/assets/05f03e5a-91d3-4ac5-b8b9-1f35edb31b2e" />
 
 
