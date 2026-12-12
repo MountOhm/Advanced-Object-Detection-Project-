@@ -2,7 +2,7 @@
 
 # Design, Optimization, and Comparative Evaluation of Modern YOLO Models for Real-World Object Detection (VisDrone)
 
-## How to Run & Reproduce
+## 📝 How to Run & Reproduce
 
 ### Data Source
 The dataset comes from the **VisDrone2019 Object Detection in Images (DET)** dataset (`VisDrone2019-DET-train.zip`, `VisDrone2019-DET-val.zip`, and `VisDrone2019-DET-test-challenge.zip`), stored in a shared Google Drive folder (`cmpe401_visdrone`) and converted to YOLO format (`/content/visdrone_yolo/visdrone.yaml`) in Colab.
@@ -12,7 +12,7 @@ The dataset comes from the **VisDrone2019 Object Detection in Images (DET)** dat
 2. **Install / import Ultralytics:** Make sure `ultralytics` is available and verify your dataset YAML path (`/content/visdrone_yolo/visdrone.yaml`).
 3. **Train or evaluate:** Run `YOLO(...).train(...)` with your desired model (`yolo26n.pt`, `yolo26s.pt`, `yolo11s.pt`), `imgsz=800`, `batch=16`, and `epochs`, or run `YOLO(best_pt).predict(...)` on the unzipped `test-challenge` images to save sample prediction visuals.
 
-### Project Pipeline Overview 
+### 🗜️ Project Pipeline Overview 
 
 ```mermaid
 flowchart TD
@@ -32,7 +32,7 @@ flowchart TD
     G --> J["README Documentation<br/>Parts I–V · Comparison Plot · Test-Challenge Notes<br/>Summary & How to Reproduce"]
     I --> J
 ```
-## Part I - Baseline Model and Observations
+## ▶️ Part I - Baseline Model and Observations
 
 ### Dataset & Setup
 * **Dataset:** VisDrone-DET (Task 1: Object Detection in Images). Use dense aerial/drone scenes featuring small objects and crowded targets across 10 classes (`pedestrian`, `people`, `bicycle`, `car`, `van`, `truck`, `tricycle`, `awning-tricycle`, `bus`, `motor`).
@@ -63,7 +63,7 @@ Across 30 epochs (~4,358 seconds total), the baseline model progressed steadily 
 
 ---
 
-## Part II - Loss Curve and Fitting Analysis
+## 📈 Part II - Loss Curve and Fitting Analysis
 
 * **Convergence Behavior:** Both training and validation losses (`box_loss`, `cls_loss`, and `l1_loss`) fall sharply over roughly the first 10–15 epochs and flatten out smoothly toward epoch 30 as the learning rate decays, while `mAP50` and `mAP50-95` plateau near `0.289` and `0.160`.
 * **Overfitting vs. Underfitting Diagnosis:** There is no severe overfitting—validation losses continue trending downward alongside training losses rather than rising, and validation `cls_loss` (`1.53440`) remains close to training `cls_loss` (`1.43702`). However, `val/l1_loss` (`0.00357`) sits higher than `train/l1_loss` (`0.00276`), and recall stays around `~0.31` compared to `~0.41` precision, pointing to **moderate underfitting / resolution and capacity limitations** rather than memorization.
@@ -75,7 +75,7 @@ Having a fairly large dataset with lots of crowded objects helps keep the nano m
 
 ---
 
-## Part III - Structured Experimental Design
+## 🛠️ Part III - Structured Experimental Design
 
 ### Experimental Setup & Key Changes
 Since the initial 30-epoch baseline run at `imgsz=640` took over an hour (~72.6 minutes) to finish, running higher-resolution experiments across a full 30 epochs would push training time closer to two hours due to the 1.56x increase in input pixel area. To test whether higher resolution helps the model pick up tiny, dense VisDrone targets without blowing up training time, Experiment 1 increases `imgsz` to `800` while trimming the training budget down to `15` epochs so we can observe the performance trajectory efficiently:
@@ -98,7 +98,7 @@ Increasing input resolution to `800` noticeably improved bounding box localizati
 ---
 
 
-## Part IV - Iterative Model Improvement
+## 🔧 Part IV - Iterative Model Improvement
 
 ### Improvement Idea & Reasoning
 After seeing how long the earlier runs took and that bumping resolution to `800` helped, a simple thought was to try a slightly bigger model (`yolo26s.pt` instead of `yolo26n.pt`) while cutting the epoch count down to `12` so it wouldn't sit training forever. The basic idea was that a model with a bit more capacity might learn crowded VisDrone objects faster, and trimming epochs from `15` to `12` would keep runtime reasonable—ideally saving time while keeping accuracy around the same level or even better.
@@ -121,7 +121,7 @@ After seeing how long the earlier runs took and that bumping resolution to `800`
 * **Lower losses:** Validation box loss (`1.74144`) and validation classification loss (`1.32260`) both dropped noticeably compared to the earlier runs, showing better localization and class predictions.
 * **Practical trade-off:** For a student project with limited GPU time, pairing a slightly larger model (`yolo26s`) and `imgsz=800` with a shorter `12`-epoch run turned out to be a great balance of training time and detection quality—though giving it even more epochs could be tested next if extra runtime isn't an issue.
 
-## Part V - Comparative Model Benchmark (`YOLO11s`)
+## ⚖️ Part V - Comparative Model Benchmark (`YOLO11s`)
 
 ### Setup & Comparison Goal
 To see how our `yolo26s` run from Part IV stacks up against a different YOLO version, we ran `yolo11s` (`9,416,670` parameters, `21.4` GFLOPs) using the exact same training settings (`imgsz=800`, `batch=16`, `epochs=12`). Keeping resolution, batch size, and epochs the same makes it a fair side-by-side comparison of the two architectures on VisDrone.
@@ -143,7 +143,7 @@ To see how our `yolo26s` run from Part IV stacks up against a different YOLO ver
 * **Overall verdict:** Both `yolo26s` and `yolo11s` at `imgsz=800` for 12 epochs work well—`yolo26s` edged out slightly higher accuracy, while `yolo11s` was a little quicker to train.
 
 
-### Test-Challenge Inference (`yolo26s`, Unlabeled Split)
+### 📝 Test-Challenge Inference (`yolo26s`, Unlabeled Split)
 Since the VisDrone `test-challenge` split does not include local ground-truth labels, we cannot report `mAP` on it. Instead, we ran inference (`imgsz=800`, `conf=0.25`, `iou=0.45`) across the `test-challenge` images using our best `yolo26s` weights from Part IV and visually inspected sample outputs—especially busy scenes and tricky scenarios with lots of traffic going on. Overall, predictions looked solid in simple-to-medium scenarios, capturing basically everything in sight. Once we got to more tricky and busy scenarios or in lower light, it still essentially captured everything but sometimes would miss clumps of objects or people. This is still overall great performance as those hard-to-understand scenarios of dark and blurry objects or big groups of objects that are indistinguishable from each other are even hard to recognise for humans. In the end the performance was great and satisfactory. 
 
 * **Busy & Open Scene (`0000231_04500_d_0000010.jpg`):** Captures a wide, packed street and plaza view—shows that at farther distances the model struggles to reliably tell apart tiny/crowded objects and misses some nearby bikes.
