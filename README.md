@@ -97,7 +97,7 @@ Since the initial 30-epoch baseline run at `imgsz=640` took over an hour (~72.6 
 <img width="2400" height="1200" alt="results" src="https://github.com/user-attachments/assets/b060b671-164e-455c-b14f-d5b55a289a0b" />
 
 
-Increasing input resolution to `800` noticeably improved bounding box localization (`val/box_loss` fell to `1.95324`) and boosted both recall (`0.33795`) and `mAP50-95` (`0.18113`) even with half as many epochs—confirming that small-object detail at `imgsz=640` was holding back the baseline. Because epochs were also reduced from `30` to `15` to save time, this run pairs a resolution change with a shorter training schedule rather than isolating `imgsz` under an identical epoch count.
+Increasing input resolution to `800` noticeably improved bounding box localization (`val/box_loss` fell to `1.95324`) and boosted both recall (`0.33795`) and `mAP50-95` (`0.18113`) even with half as many epochs, thus confirming that small-object detail at `imgsz=640` was holding back the baseline. Because epochs were also reduced from `30` to `15` to save time, this run pairs a resolution change with a shorter training schedule rather than isolating `imgsz` under an identical epoch count.
 
 ---
 
