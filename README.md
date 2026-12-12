@@ -69,6 +69,10 @@ Across 30 epochs (~4,358 seconds total), the baseline model progressed steadily 
 * **Overfitting vs. Underfitting Diagnosis:** There is no severe overfitting—validation losses continue trending downward alongside training losses rather than rising, and validation `cls_loss` (`1.53440`) remains close to training `cls_loss` (`1.43702`). However, `val/l1_loss` (`0.00357`) sits higher than `train/l1_loss` (`0.00276`), and recall stays around `~0.31` compared to `~0.41` precision, pointing to **moderate underfitting / resolution and capacity limitations** rather than memorization.
 * **Dataset Size & Model Capacity:** VisDrone contains crowded, small-scale objects where fine visual details matter heavily. A compact `n` model at `imgsz=640` has limited capacity and downsamples small targets, making it harder to recall dense/small objects even when precision on detected objects is moderate.
 
+
+<img width="1344" height="756" alt="Gemini_Generated_Image_4l0tx84l0tx84l0t" src="https://github.com/user-attachments/assets/497da7d8-0eeb-4c8d-81ad-084b848ea31e" />
+
+
 Having a fairly large dataset with lots of crowded objects helps keep the nano model from just memorizing the training set, so validation loss doesn't blow up even as the learning rate decays over 30 epochs. At the same time, a small model at imgsz=640 only has so much capacity and resolution to work with, which is likely why recall stays lower and the curves flatten out before catching all the tiny targets. Overall, it feels like a classic case of needing more capacity, higher resolution, or more tuning rather than fighting overfitting.
 
 
