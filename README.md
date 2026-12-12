@@ -146,6 +146,6 @@ Since the VisDrone `test-challenge` split does not include local ground-truth la
 
 ## Summary & Reflections
 
-Working through this project gave a pretty real look at how much time and trial-and-error goes into training object detection models on a busy dataset like VisDrone. Even with solid GPU hardware, training runs still take a big chunk of time—especially when you start pushing image resolution higher or running longer epoch counts—so you quickly learn to plan runs carefully and watch out for usage limits.
+Working through this project gave a pretty real look at how much time and trial-and-error goes into training object detection models on a busy dataset like VisDrone. Even with solid GPU hardware, training runs still take a big chunk of time, especially when you start pushing image resolution higher or running longer epoch counts, so you quickly learn to plan runs carefully and watch out for usage limits.
 
 One of the biggest takeaways for me was that you don't always need complicated tweaks or massive runtimes to get strong results. Stepping up to a slightly bigger model at higher resolution with fewer epochs actually cut down training time compared to the longer baseline while bumping up accuracy, and comparing against `yolo11s` showed how close two solid models can be under the exact same setup. At the end of the day, finding a straightforward setup that keeps performance high while cutting out extra complexity and saving time is a huge win on a student project.
