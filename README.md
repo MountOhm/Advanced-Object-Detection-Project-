@@ -90,13 +90,26 @@ insert part 4 results plot or comparison image here
 * **Lower losses:** Validation box loss (`1.74144`) and validation classification loss (`1.32260`) both dropped noticeably compared to the earlier runs, showing better localization and class predictions.
 * **Practical trade-off:** For a student project with limited GPU time, pairing a slightly larger model (`yolo26s`) and `imgsz=800` with a shorter `12`-epoch run turned out to be a great balance of training time and detection quality—though giving it even more epochs could be tested next if extra runtime isn't an issue.
 
-## Part V - Multi-Version YOLO Comparison & Challenge Evaluation (Optional)
+## Part V - Comparative Model Benchmark (`YOLO11s`)
 
-### Multi-Version Comparison
-| Model Version | Model Size | Precision | Recall | mAP50 | mAP50-95 | Inference / Training Notes |
-| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **YOLOv26n (Baseline)** | Nano | 0.40674 | 0.30647 | 0.28867 | 0.15964 | Baseline run |
-| **Comparison Model** | *(TBD)* | - | - | - | - | *(TBD)* |
+### Setup & Comparison Goal
+To see how our `yolo26s` run from Part IV stacks up against a different YOLO version, we ran `yolo11s` (`9,416,670` parameters, `21.4` GFLOPs) using the exact same training settings (`imgsz=800`, `batch=16`, `epochs=12`). Keeping resolution, batch size, and epochs the same makes it a fair side-by-side comparison of the two architectures on VisDrone.
+
+### Results Comparison
+| Run | Model / Setup | Precision | Recall | mAP50 | mAP50-95 | Runtime |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **Baseline** | `yolo26n`, `imgsz=640`, `batch=16`, `epochs=30` | 0.40674 | 0.30647 | 0.28867 | 0.15964 | ~72.6 min (4358.3s) |
+| **Experiment 1** | `yolo26n`, `imgsz=800`, `batch=16`, `epochs=15` | 0.43215 | 0.33795 | 0.32188 | 0.18113 | ~45.2 min (2714.5s) |
+| **Part IV** | `yolo26s`, `imgsz=800`, `batch=16`, `epochs=12` | 0.52483 | 0.40679 | 0.41552 | 0.24602 | ~38.8 min (2327.4s) |
+| **Part V** | `yolo11s`, `imgsz=800`, `batch=16`, `epochs=12` | 0.50622 | 0.40167 | 0.40515 | 0.23781 | ~34.2 min (2052.2s) |
+
+insert part 5 results plot or comparison image here
+
+### Takeaways
+* **Very close performance:** `yolo11s` came within ~`0.010` of `yolo26s` on `mAP50` (`0.40515` vs. `0.41552`) and ~`0.008` on `mAP50-95` (`0.23781` vs. `0.24602`), while still crushing the original `yolo26n` baseline.
+* **Slightly faster training run:** `yolo11s` finished all 12 epochs in ~`34.2` minutes (`0.570` hours) compared to ~`38.8` minutes for `yolo26s`, with validation speed around `4.9ms` inference per image (`0.4ms` preprocess, `2.3ms` postprocess) on the Tesla T4.
+* **Class-level pattern:** Just like earlier runs, larger/clearer targets like `car` (`0.798` mAP50) and `bus` (`0.539` mAP50) were detected much better than tight/small categories like `bicycle` (`0.164` mAP50) and `awning-tricycle` (`0.144` mAP50).
+* **Overall verdict:** Both `yolo26s` and `yolo11s` at `imgsz=800` for 12 epochs work well—`yolo26s` edged out slightly higher accuracy, while `yolo11s` was a little quicker to train.
 
 insert comparison chart image here
 
