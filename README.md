@@ -66,7 +66,6 @@ Increasing input resolution to `800` noticeably improved bounding box localizati
 
 ---
 
-## Part IV - Iterative Model Improvement
 
 ## Part IV - Iterative Model Improvement
 
