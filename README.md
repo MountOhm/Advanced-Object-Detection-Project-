@@ -12,6 +12,26 @@ The dataset comes from the **VisDrone2019 Object Detection in Images (DET)** dat
 2. **Install / import Ultralytics:** Make sure `ultralytics` is available and verify your dataset YAML path (`/content/visdrone_yolo/visdrone.yaml`).
 3. **Train or evaluate:** Run `YOLO(...).train(...)` with your desired model (`yolo26n.pt`, `yolo26s.pt`, `yolo11s.pt`), `imgsz=800`, `batch=16`, and `epochs`, or run `YOLO(best_pt).predict(...)` on the unzipped `test-challenge` images to save sample prediction visuals.
 
+### Project Pipeline Overview 
+
+```mermaid
+flowchart TD
+    A["VisDrone2019-DET Archives<br/>train.zip · val.zip · test-challenge.zip<br/>(Google Drive: cmpe401_visdrone)"] --> B["Colab Setup & Path Resolution<br/>Mount Drive + Shortcut Mapping<br/>Convert train/val to YOLO + visdrone.yaml"]
+
+    B --> C["Baseline (yolo26n)<br/>imgsz=640 · batch=16 · 30 epochs<br/>mAP50: 0.28867 · mAP50-95: 0.15964<br/>~72.6 min"]
+    C --> D["Experiment 1 (yolo26n)<br/>imgsz=800 · batch=16 · 15 epochs<br/>mAP50: 0.32188 · mAP50-95: 0.18113<br/>~45.2 min"]
+    D --> E["Part IV: Model Scaling (yolo26s)<br/>imgsz=800 · batch=16 · 12 epochs<br/>mAP50: 0.41552 · mAP50-95: 0.24602<br/>~38.8 min · Saves best.pt"]
+
+    E --> F["Part V: Benchmark Comparison (yolo11s)<br/>imgsz=800 · batch=16 · 12 epochs<br/>mAP50: 0.40515 · mAP50-95: 0.23781<br/>~34.2 min"]
+    F --> G["Comparison Chart & Metrics Table<br/>Accuracy vs. Training Time Across Runs"]
+
+    A -->|"Extract 1,580 images locally<br/>(/content/visdrone_test_challenge)"| H["Unlabeled Test-Challenge Inference<br/>Part IV yolo26s best.pt · imgsz=800<br/>conf=0.25 · iou=0.45"]
+    E -.->|"Loads best.pt"| H
+    H --> I["Qualitative Visual Review<br/>5 Sample Scenes (Busy, Overhead,<br/>Low-Light, Crowd, Night Traffic)"]
+
+    G --> J["README Documentation<br/>Parts I–V · Comparison Plot · Test-Challenge Notes<br/>Summary & How to Reproduce"]
+    I --> J
+```
 ## Part I - Baseline Model and Observations
 
 ### Dataset & Setup
